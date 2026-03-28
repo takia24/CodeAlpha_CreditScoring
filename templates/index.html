@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Credit Scoring AI</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #36d1dc, #5b86e5);
+            text-align: center;
+            padding: 30px;
+        }
+
+        .card {
+            background: white;
+            width: 400px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        input, select {
+            width: 90%;
+            padding: 10px;
+            margin: 6px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #36d1dc;
+            color: white;
+            border: none;
+        }
+
+        .bar {
+            width: 100%;
+            background: #ddd;
+            border-radius: 10px;
+        }
+
+        .fill {
+            height: 20px;
+            border-radius: 10px;
+            background: red;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>💳 Credit Scoring AI</h2>
+
+    <form method="post" action="/predict_form">
+
+        <input name="age" placeholder="Age" required>
+        <input name="loan_amount" placeholder="Loan Amount" required>
+        <input name="duration" placeholder="Duration (months)" required>
+        <input name="installment" placeholder="Installment %" required>
+        <input name="residence" placeholder="Residence Years" required>
+        <input name="credits" placeholder="Credits" required>
+        <input name="dependents" placeholder="Dependents" required>
+
+        <select name="account">
+            <option value="account_check_status_< 0 DM">Low Balance</option>
+            <option value="account_check_status_>= 200 DM / salary assignments for at least 1 year">High Balance</option>
+        </select>
+
+        <select name="purpose">
+            <option value="purpose_car (new)">Car</option>
+            <option value="purpose_furniture/equipment">Furniture</option>
+        </select>
+
+        <select name="housing">
+            <option value="housing_rent">Rent</option>
+            <option value="housing_own">Own</option>
+        </select>
+
+        <button>Predict</button>
+    </form>
+
+    {% if prediction %}
+
+    <h3>{{ prediction }}</h3>
+
+    <p>Reject Risk: {{ reject_conf }}%</p>
+    <p>Approval Chance: {{ approve_conf }}%</p>
+    <p>{{ risk }}</p>
+
+    <!-- Risk Bar -->
+    <div class="bar">
+        <div class="fill" style="width: {{ reject_conf }}%;"></div>
+    </div>
+
+    <h4>🔍 Why?</h4>
+    <ul>
+        {% for r in reasons %}
+        <li>{{ r }}</li>
+        {% endfor %}
+    </ul>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
